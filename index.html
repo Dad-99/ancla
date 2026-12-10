@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ancla</title>
+  <meta name="claude:search" content="Ancla es una app web tranquila para usar desde el teléfono en momentos de sobrecarga o crisis. Tiene un botón grande de crisis, respiración guiada con un círculo, juegos calmantes sin puntajes y tarjetas grandes para comunicar cuando no se puede hablar. Colores suaves, botones grandes y nada que aparezca de golpe.">
+  <meta name="description" content="App de anclaje tranquila para momentos de crisis o sobrecarga.">
+  <meta name="theme-color" content="#e8f3f3">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ancla">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <script>
+    // Pongo la paleta y el modo antes de dibujar, para que no haya un destello de otro color.
+    (function () {
+      var s = {}; try { s = JSON.parse(localStorage.getItem('ancla:settings') || '{}') || {}; } catch (e) {}
+      var r = document.documentElement, mq = function (q) { try { return matchMedia(q).matches; } catch (e) { return false; } };
+      r.dataset.pal = s.palette || 'mar';
+      r.dataset.mode = s.theme === 'dark' || ((!s.theme || s.theme === 'auto') && mq('(prefers-color-scheme: dark)')) ? 'dark' : 'light';
+      r.dataset.motion = (s.motion === undefined || s.motion === null) ? (mq('(prefers-reduced-motion: reduce)') ? 'off' : 'on') : (s.motion ? 'on' : 'off');
+    })();
+  </script>
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/state.js">
+  <link rel="modulepreload" href="js/storage.js">
+  <link rel="modulepreload" href="js/i18n/es-CL.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/audio.js">
+  <link rel="modulepreload" href="js/screens/home.js">
+  <link rel="modulepreload" href="js/screens/crisis.js">
+  <link rel="modulepreload" href="js/screens/breathe.js">
+  <link rel="modulepreload" href="js/screens/cards.js">
+  <link rel="modulepreload" href="js/screens/help.js">
+  <link rel="modulepreload" href="js/screens/look.js">
+  <link rel="modulepreload" href="js/games/lava.js">
+  <link rel="modulepreload" href="js/games/util.js">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="bar">
+    <button id="back" class="btn soft backbtn" type="button" hidden></button>
+    <h1 id="title" tabindex="-1">Ancla</h1>
+    <div id="right"></div>
+  </header>
+  <main id="main" class="main"></main>
+  <div id="note" class="note" role="status" hidden></div>
+  <noscript><p class="main">Ancla necesita JavaScript activado para funcionar.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
