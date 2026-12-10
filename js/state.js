@@ -1,0 +1,74 @@
+// Estado compartido y utilidades pequeñas: ajustes, textos, vibración, pantalla encendida.
+import TXT from './i18n/es-CL.js';
+import { loadSettings, saveSettings } from './storage.js';
+
+let S = loadSettings();
+export const settings = () => S;
+
+export function setSetting(k, v) {
+  S = { ...S, [k]: v };
+  saveSettings(S);
+  applySettings();
+}
+export function replaceSettings(s) { S = s; saveSettings(S); applySettings(); }
+
+// t('home.crisis') o t('help.call', { name: 'Ana' })
+export function t(key, vars) {
+  let v = key.split('.').reduce((o, k) => (o ? o[k] : undefined), TXT);
+  if (v === undefined) return key;
+  if (vars && typeof v === 'string') v = v.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return v;
+}
+
+const mq = (q) => { try { return matchMedia(q).matches; } catch { return false; } };
+
+// ¿Puedo animar? Primero manda el ajuste del usuario; si no eligió, sigo al teléfono.
+export function motionOK() {
+  return S.motion === null ? !mq('(prefers-reduced-motion: reduce)') : !!S.motion;
+}
+
+// Colores de fondo de la barra del teléfono para cada paleta (claro / oscuro).
+const BAR = { mar: ['#e8f3f3', '#0f2129'], bosque: ['#edf3ea', '#122219'], atardecer: ['#fbeee8', '#211a2b'] };
+
+export function applySettings() {
+  const r = document.documentElement;
+  const dark = S.theme === 'dark' || (S.theme === 'auto' && mq('(prefers-color-scheme: dark)'));
+  const pal = BAR[S.palette] ? S.palette : 'mar';
+  r.dataset.pal = pal;
+  r.dataset.mode = dark ? 'dark' : 'light';
+  r.dataset.motion = motionOK() ? 'on' : 'off';
+  r.style.setProperty('--fs', S.font);
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.content = BAR[pal][dark || r.dataset.dim === '1' ? 1 : 0];
+}
+
+export const canVibrate = () => 'vibrate' in navigator;
+export function vibrate(ms = 30) {
+  if (!S.vibration || !canVibrate()) return;
+  try { navigator.vibrate(ms); } catch {}
+}
+
+// Mantener la pantalla encendida en crisis y respiración (si el teléfono lo permite).
+let lock = null;
+export async function keepAwake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+    if (!on && lock) { await lock.release(); lock = null; }
+  } catch { lock = null; }
+}
+
+// Escapar texto del usuario antes de ponerlo en HTML.
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// Mensaje corto y tranquilo abajo de la pantalla (sin sonido, sin animación brusca).
+let toastTimer;
+export function note(msg) {
+  const n = document.getElementById('note');
+  if (!n) return;
+  n.textContent = msg;
+  n.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { n.hidden = true; }, 3500);
+}
