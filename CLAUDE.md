@@ -28,6 +28,47 @@ Nada de puntajes, tiempos límite, errores, destellos, sonidos inesperados o ani
 - Un script corto en `<head>` pone la paleta antes de dibujar, para que no haya destellos de color.
 - Nunito (títulos) usa `font-display: optional`: nunca hay un salto de letra en pantalla.
 
+## Fase 1 (prevenir · anticipar · calmar · recuperarse)
+- Nuevas tiendas en IndexedDB (versión 2): `battery`, `places`, `crises`, `plan`. Se exportan, importan y borran con el resto.
+- `js/voice.js`: voz del teléfono (speechSynthesis). Interruptor debajo del texto de cada tarjeta y del pasaporte. Apagado por defecto; se recuerda en `settings.voice` ('off' | 'on').
+- `js/soundscape.js`: paisajes de sonido con Web Audio, en un AudioContext propio (no se suspende al cambiar de pantalla). Aviso fijo abajo con botón Detener.
+- `js/geo.js`: ubicación solo cuando la persona toca un botón. Nunca en segundo plano. Rutas con enlace a Google Maps.
+- Medidor de ruido: solo analiza el nivel; no conecta el micrófono a ningún grabador. Medida aproximada.
+- El Modo crisis anota solo la hora de inicio (en el teléfono) para ofrecer "Recuperarme" durante 3 horas.
+- Router: cada pantalla recibe un contenedor nuevo (se evita que los eventos se acumulen al volver a una pantalla).
+
+## Fase 2
+- `js/learn.js`: conteos y promedios (no IA). Solo sugiere cuando hay datos mínimos (2 crisis anotadas, 5 registros de batería). Anota qué herramientas se abren en los 60 min después de "Estoy en crisis".
+- Resumen de hoy en localStorage `ancla:hoy` (`loadSnap/saveSnap/rebuildSnap`): el Inicio se dibuja de una vez, sin esperar IndexedDB y sin saltos. Se rehace al abrir la app.
+- IndexedDB v4: tiendas `events` (agenda) y `sounds` (sonidos propios, Blob).
+- Recordatorios con archivos .ics: el calendario del teléfono avisa (una web no puede avisar con la app cerrada sin servidor).
+- `audio.js`: en los juegos manda `settings.gameSound` (interruptor al empezar cada juego); fuera de los juegos, `settings.sound`.
+- La primera pantalla se muestra sin fundido (velocidad en crisis).
+
+## Rediseño tipo app
+- Portada estática en `index.html` (aparece al instante, antes del JS). Botones "Entrar" y "Estoy en crisis". No se muestra la primera vez ni si `settings.cover === false`.
+- Barra inferior con 5 pestañas fijas: Inicio · Calma · Jugar · Comunicar · Yo (`drawTabs` en app.js). Oculta en crisis, juegos, pantallas inmersivas (`imm`) y modo simple.
+- Inicio: botón de crisis + UNA tarjeta "Para hoy" (prioridad: recuperarse > actividad próxima > registrar batería > práctica) + 4 accesos rápidos.
+- `screens/hub.js`: pestañas Calma, Comunicar y Yo como listas de opciones grandes con descripción.
+- Modo simple (`settings.mode = 'simple'`): crisis + 4 botones grandes con dibujos; Ajustes solo manteniendo presionado 2 s.
+- Tarjetas con dibujo grande, en dos grupos ("Lo que siento" / "Lo que necesito", con baño, agua, comida, dolor, cansancio, casa, pausa, sí, no). Selector de dibujo al editar.
+- `screens/firstthen.js`: tablero "Primero y después" (estado en localStorage `ancla:primero`).
+
+## Fase 3 (innovación y accesibilidad)
+- Textos divididos: `js/i18n/es-CL.js` (lo que se usa al abrir) y `js/i18n/es-CL-extra.js` (se carga en paralelo; las pantallas que se cargan después lo esperan). Un texto nuevo va en el archivo de su pantalla.
+- `screens/bubble.js` Mi burbuja: capa negra con una luz que respira, sonido y vibración solo si la persona los eligió (`bubbleSound`, `bubbleVibe`). En crisis, "mucho ruido o luz" entra directo.
+- `screens/body.js` Mi cuerpo: mapa del cuerpo (interocepción) → sensación → sugerencias de herramientas.
+- `screens/setup.js` Preparar Ancla: lista con pasos que se detectan solos y pasos que se marcan a mano (`ancla:setup`).
+- Tarjetas con foto propia (`card.photo` Blob, se exporta como `photoURL`).
+- Accesibilidad global en app.js: `sayButtons` (dice el nombre de cada botón) y `noRepeat` (ignora toques a menos de 0,7 s). No aplican dentro de los juegos.
+- `manifest.webmanifest` tiene atajos (mantener presionado el ícono en Android): Crisis, Mi burbuja, Respirar, Tarjetas.
+
+## Fase 4 (voz y sensibilidad)
+- `voice.js`: `voiceKind` female | male | device | own; `voiceName`; `voiceRate`. El género se deduce por el nombre de la voz (los navegadores no lo informan); si no hay voz de ese tipo, se ajusta el tono. "Mi propia voz": grabación por tarjeta (`card.audio`, máx. 15 s); sin grabación, se usa la voz del teléfono.
+- Copia de datos: cualquier Blob en una fila se exporta como `<campo>__url` y se recupera al importar (fotos y grabaciones).
+- `screens/sensory.js` Perfil sensorial: 4 preguntas → ajusta sonido, luz (tema oscuro + `softScreen`), movimiento y vibración, y muestra qué cambió.
+- Pantalla suave: `html[data-soft]` agrega una capa cálida y más oscura sobre todo (también se aplica en el script del `<head>`, sin destellos).
+
 ## Decisiones tomadas
 - Ajustes con botones "Sí / No" escritos en vez de interruptores: más literal y mejor para lectores de pantalla.
 - Si la persona elige un anclaje preferido, "Estoy en crisis" va directo ahí (sin dejar historial, para que "Volver" no vuelva a entrar al modo crisis).

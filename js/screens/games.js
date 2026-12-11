@@ -3,12 +3,13 @@ import { t } from '../state.js';
 import { loadProgress } from '../storage.js';
 import { icon } from '../icons.js';
 import { STAGED, STAGE_COUNT } from './game.js';
+import { practiceDays } from '../learn.js';
 
-const FREE = [['burbujas', 'bubbles'], ['cuentas', 'beads'], ['arena', 'sand'], ['lava', 'lava'], ['sentidos', 'senses']];
+const FREE = [['caleido', 'kaleido'], ['burbujas', 'bubbles'], ['cuentas', 'beads'], ['arena', 'sand'], ['lava', 'lava'], ['sentidos', 'senses']];
 
 export default function games(main) {
   const p = loadProgress();
-  const flowers = Object.keys(STAGED).reduce((s, k) => s + Math.min(STAGE_COUNT[k], p[k] || 0), 0);
+  const flowers = Object.keys(STAGED).reduce((s, k) => s + Math.min(STAGE_COUNT[k], p[k] || 0), 0) + practiceDays().length;
   main.innerHTML = `
     <a class="garden-tile" href="#jardin">
       <span class="chipic big" style="--tc:var(--a6)">${icon('flower')}</span>

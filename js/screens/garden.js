@@ -3,6 +3,7 @@ import { t } from '../state.js';
 import { loadProgress } from '../storage.js';
 import { icon } from '../icons.js';
 import { STAGED, STAGE_COUNT } from './game.js';
+import { practiceDays } from '../learn.js';
 
 // Una flor simple en SVG, con el color de su juego.
 function flower(x, y, col, s) {
@@ -20,6 +21,8 @@ export default function garden(main) {
   const games = Object.keys(STAGED);
   const list = [];
   games.forEach((g, gi) => { for (let k = 0; k < Math.min(STAGE_COUNT[g], p[g] || 0); k++) list.push(`var(--a${(gi % 6) + 1})`); });
+  const pd = practiceDays().length;
+  for (let k = 0; k < pd; k++) list.push('var(--a5)'); // cada día de práctica también es una flor
   const total = list.length;
 
   // Coloco las flores en filas, con un poco de variación para que se vea natural (siempre igual, sin azar).
@@ -45,6 +48,7 @@ export default function garden(main) {
       <p class="lead">${total === 0 ? t('garden.empty') : total === 1 ? t('garden.one') : t('garden.total', { n: total })}</p>
       <p class="small">${t('garden.intro')}</p>
       <ul class="list" role="list">
+        <li><span><span class="dotc" style="background:var(--a5)"></span>${t('garden.practice')}</span><span class="small">${t('garden.practiceN', { n: pd })}</span></li>
         ${games.map((g, gi) => `<li><span><span class="dotc" style="background:var(--a${(gi % 6) + 1})"></span>${t(STAGED[g].name)}</span><span class="small">${t('games.progress', { a: Math.min(STAGE_COUNT[g], p[g] || 0), b: STAGE_COUNT[g] })}</span></li>`).join('')}
       </ul>
       <a class="btn big" href="#juegos">${icon('play')}<span>${t('garden.toGames')}</span></a>

@@ -3,9 +3,13 @@
 import { settings } from './state.js';
 
 let ctx = null;
+// En los juegos manda el interruptor del juego (se elige al empezar); fuera de los juegos, el ajuste general.
+let gameMode = false;
+export const setGameMode = (on) => { gameMode = on; };
+const enabled = () => (gameMode ? settings().gameSound : settings().sound);
 
 function ac() {
-  if (!settings().sound) return null;
+  if (!enabled()) return null;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();

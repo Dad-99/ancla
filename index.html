@@ -16,6 +16,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Ancla">
   <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <script>
     // Pongo la paleta y el modo antes de dibujar, para que no haya un destello de otro color.
@@ -24,6 +25,7 @@
       var r = document.documentElement, mq = function (q) { try { return matchMedia(q).matches; } catch (e) { return false; } };
       r.dataset.pal = s.palette || 'mar';
       r.dataset.mode = s.theme === 'dark' || ((!s.theme || s.theme === 'auto') && mq('(prefers-color-scheme: dark)')) ? 'dark' : 'light';
+      r.dataset.soft = s.softScreen || 'off';
       r.dataset.motion = (s.motion === undefined || s.motion === null) ? (mq('(prefers-reduced-motion: reduce)') ? 'off' : 'on') : (s.motion ? 'on' : 'off');
     })();
   </script>
@@ -41,16 +43,58 @@
   <link rel="modulepreload" href="js/screens/look.js">
   <link rel="modulepreload" href="js/games/lava.js">
   <link rel="modulepreload" href="js/games/util.js">
+  <link rel="modulepreload" href="js/voice.js">
+  <link rel="modulepreload" href="js/learn.js">
+  <link rel="modulepreload" href="js/batt.js">
+  <link rel="modulepreload" href="js/when.js">
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <!-- Portada: HTML fijo, aparece al instante (antes de que cargue el resto de la app). -->
+  <div id="cover" class="cover" hidden>
+    <div class="cover-in">
+      <div class="cover-logo" aria-hidden="true">
+        <i></i><i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M7 11h10M4 14a8 8 0 0 0 16 0"/></svg>
+      </div>
+      <p class="cover-hello" id="cover-hello">Hola</p>
+      <h1 class="cover-name">Ancla</h1>
+      <p class="cover-tag">Tu lugar tranquilo, siempre contigo.</p>
+      <div class="cover-btns">
+        <button class="btn big cover-enter" type="button" id="cover-enter">Entrar</button>
+        <button class="btn big cover-crisis" type="button" id="cover-crisis">Estoy en crisis</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Muestro la portada solo al abrir la app en el Inicio (no si se abrió un enlace directo) y si está activada.
+    (function () {
+      var s = {}; try { s = JSON.parse(localStorage.getItem('ancla:settings') || '{}') || {}; } catch (e) {}
+      var h = location.hash.replace('#', '');
+      // No la muestro la primera vez (ya está la bienvenida) ni si se desactivó.
+      if (!s.welcomeDone || s.cover === false || (h && h !== 'inicio')) return;
+      var c = document.getElementById('cover'), hr = new Date().getHours();
+      document.getElementById('cover-hello').textContent = hr < 5 ? 'Buenas noches' : hr < 12 ? 'Buenos días' : hr < 20 ? 'Buenas tardes' : 'Buenas noches';
+      c.hidden = false; document.documentElement.classList.add('cover-on');
+      function close(to) {
+        c.classList.add('out'); document.documentElement.classList.remove('cover-on');
+        if (to) location.hash = to;
+        setTimeout(function () { c.hidden = true; }, document.documentElement.dataset.motion === 'off' ? 0 : 450);
+      }
+      document.getElementById('cover-enter').onclick = function () { close(''); };
+      document.getElementById('cover-crisis').onclick = function () { close('crisis'); };
+      document.getElementById('cover-enter').focus();
+    })();
+  </script>
   <header class="bar">
     <button id="back" class="btn soft backbtn" type="button" hidden></button>
     <h1 id="title" tabindex="-1">Ancla</h1>
     <div id="right"></div>
   </header>
   <main id="main" class="main"></main>
+  <nav id="tabbar" class="tabbar" aria-label="Menú principal"></nav>
   <div id="note" class="note" role="status" hidden></div>
+  <div id="sound-pill" class="sound-pill" role="status" hidden></div>
   <noscript><p class="main">Ancla necesita JavaScript activado para funcionar.</p></noscript>
   <script type="module" src="js/app.js"></script>
 </body>

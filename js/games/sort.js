@@ -3,10 +3,10 @@
 import { vibrate } from '../state.js';
 import { tone } from '../audio.js';
 
-export const stages = 10;
-const COLORS = [3, 3, 3, 4, 4, 4, 5, 5, 5, 5];
-const PER = [2, 3, 3, 3, 3, 4, 3, 4, 4, 5];
-const NAMES = ['turquesa', 'lavanda', 'durazno', 'amarillo', 'celeste'];
+export const stages = 15;
+const COLORS = [3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6];
+const PER = [2, 3, 3, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 5];
+const NAMES = ['turquesa', 'lavanda', 'durazno', 'amarillo', 'celeste', 'verde'];
 
 export function start(stage, n, finish) {
   const nc = COLORS[n - 1], per = PER[n - 1];

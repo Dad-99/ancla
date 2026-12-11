@@ -4,8 +4,8 @@ import { t } from '../state.js';
 import { tone } from '../audio.js';
 import { cssVar } from './util.js';
 
-export const stages = 10;
-const GRID = [[2, 2], [2, 2], [3, 2], [3, 3], [3, 3], [3, 4], [3, 4], [4, 4], [4, 4], [4, 5]]; // [columnas, filas]
+export const stages = 16;
+const GRID = [[2, 2], [2, 2], [3, 2], [3, 3], [3, 3], [3, 4], [3, 4], [4, 4], [4, 4], [4, 5], [4, 5], [5, 5], [5, 5], [5, 6], [5, 6], [6, 6]]; // [columnas, filas]
 
 // Dibuja un paisaje suave. Cada etapa cambia el tipo de paisaje y los colores.
 function scene(n, W, H) {

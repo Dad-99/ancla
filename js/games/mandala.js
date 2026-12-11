@@ -3,9 +3,9 @@
 import { t } from '../state.js';
 import { tone } from '../audio.js';
 
-export const stages = 10;
-const RINGS = [1, 2, 2, 2, 3, 3, 3, 4, 4, 4];
-const SEGS = [6, 6, 8, 8, 8, 10, 12, 10, 12, 12];
+export const stages = 16;
+const RINGS = [1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5];
+const SEGS = [6, 6, 8, 8, 8, 10, 10, 12, 8, 10, 12, 12, 8, 10, 12, 12];
 
 const P = (r, a) => [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)];
 // Parte del anillo entre dos radios y dos ángulos. En anillos pares el borde exterior es curvo como un pétalo.

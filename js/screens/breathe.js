@@ -3,6 +3,7 @@
 import { t, settings, motionOK, vibrate } from '../state.js';
 import { tone } from '../audio.js';
 import { icon } from '../icons.js';
+import { addPracticeDay } from '../learn.js';
 
 let showText = true; // se recuerda mientras la app está abierta
 
@@ -56,10 +57,13 @@ export default function breathe(main) {
     phase.textContent = showText && running ? t(inhale ? 'breathe.in' : 'breathe.out') : '';
     if (!showText) count.textContent = '';
   });
+  // Si respira al menos 1 minuto en calma (no desde el modo crisis), cuenta como práctica del día.
+  const t0 = Date.now(), calm = document.documentElement.dataset.dim !== '1';
+  const practice = setTimeout(() => { if (calm) addPracticeDay(); }, 60000);
   // Empiezo después de un momento corto, para que nada aparezca de golpe.
   const first = setTimeout(start, 500);
   return {
-    stop: () => { clearTimeout(first); clearTimeout(timer); clearInterval(tick); },
+    stop: () => { clearTimeout(first); clearTimeout(timer); clearInterval(tick); clearTimeout(practice); },
     pause: () => running && pause(),
   };
 }

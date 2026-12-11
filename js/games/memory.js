@@ -4,10 +4,10 @@ import { t } from '../state.js';
 import { icon } from '../icons.js';
 import { tone } from '../audio.js';
 
-export const stages = 12;
-const PAIRS = [2, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10];
-const SYM = ['star', 'heart', 'leaf', 'moon', 'sun', 'drop', 'flower', 'fish', 'cloud', 'bubbles'];
-const NAME = { star: 'Estrella', heart: 'Corazón', leaf: 'Hoja', moon: 'Luna', sun: 'Sol', drop: 'Gota', flower: 'Flor', fish: 'Pez', cloud: 'Nube', bubbles: 'Burbujas' };
+export const stages = 20;
+const PAIRS = [2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12];
+const SYM = ['star', 'heart', 'leaf', 'moon', 'sun', 'drop', 'flower', 'fish', 'cloud', 'bubbles', 'bell', 'cat'];
+const NAME = { star: 'Estrella', heart: 'Corazón', leaf: 'Hoja', moon: 'Luna', sun: 'Sol', drop: 'Gota', flower: 'Flor', fish: 'Pez', cloud: 'Nube', bubbles: 'Burbujas', bell: 'Campana', cat: 'Gato' };
 
 export function start(el, n, done) {
   const pairs = PAIRS[n - 1];

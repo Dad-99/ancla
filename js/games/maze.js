@@ -5,7 +5,7 @@ import { icon } from '../icons.js';
 import { tone } from '../audio.js';
 import { canvas, cssVar } from './util.js';
 
-export const stages = 12;
+export const stages = 20;
 
 // Laberinto perfecto con búsqueda en profundidad. walls[y][x] = { n, s, e, w } (true = hay pared).
 function makeMaze(n) {
@@ -25,7 +25,7 @@ function makeMaze(n) {
 }
 
 export function start(el, n, done) {
-  const N = n + 3; // etapa 1 = 4×4 … etapa 12 = 15×15
+  const N = Math.min(18, n + 3); // etapa 1 = 4×4 … desde la etapa 15, 18×18 (cada etapa es un laberinto distinto)
   const walls = makeMaze(N);
   el.classList.add('maze-wrap');
   el.innerHTML = `<div class="maze-board"></div>

@@ -12,6 +12,12 @@ export function setSetting(k, v) {
 }
 export function replaceSettings(s) { S = s; saveSettings(S); applySettings(); }
 
+// Agrega textos (los que se cargan después). Mezcla por dentro para no borrar lo que ya estaba.
+export function addTexts(more) {
+  const merge = (a, b) => { for (const [k, v] of Object.entries(b)) { if (v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object') merge(a[k], v); else a[k] = v; } };
+  merge(TXT, more);
+}
+
 // t('home.crisis') o t('help.call', { name: 'Ana' })
 export function t(key, vars) {
   let v = key.split('.').reduce((o, k) => (o ? o[k] : undefined), TXT);
@@ -37,6 +43,7 @@ export function applySettings() {
   r.dataset.pal = pal;
   r.dataset.mode = dark ? 'dark' : 'light';
   r.dataset.motion = motionOK() ? 'on' : 'off';
+  r.dataset.soft = S.softScreen || 'off'; // pantalla suave
   r.style.setProperty('--fs', S.font);
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = BAR[pal][dark || r.dataset.dim === '1' ? 1 : 0];
