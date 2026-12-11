@@ -48,6 +48,7 @@ const R = {
   despues: { title: 'after.title', parent: 'inicio', load: () => import('./screens/after.js'), tab: 'inicio' },
   jardin: { title: 'garden.title', parent: 'juegos', load: () => import('./screens/garden.js'), tab: 'juegos' },
   ajustes: { title: 'settings.title', parent: 'yo', load: () => import('./screens/prefs.js'), tab: 'yo' },
+  genero: { title: 'app', parent: 'inicio', load: () => import('./screens/gender.js'), bare: true, imm: true },
   bienvenida: { title: 'app', parent: 'inicio', load: () => import('./screens/welcome.js'), bare: true, imm: true },
 };
 const GAME_TITLES = { burbujas: 'games.bubbles', cuentas: 'games.beads', arena: 'games.sand', ordenar: 'games.sort', lava: 'games.lava', sentidos: 'games.senses', memoria: 'games.memory', mandala: 'games.mandala', laberinto: 'games.maze', rompecabezas: 'games.puzzle', estrellas: 'games.stars', patrones: 'games.patterns', formas: 'games.shapes', caleido: 'games.kaleido' };
@@ -82,6 +83,7 @@ async function render() {
   let name = location.hash.slice(1) || 'inicio';
   if (!R[name]) name = 'inicio';
   if (name === 'inicio' && !settings().welcomeDone) name = 'bienvenida';
+  else if (name === 'inicio' && !settings().gender) name = 'genero'; // una sola vez: cómo quiere que le hablen
   const route = R[name];
   const o = opts; opts = {};
   stopCurrent();

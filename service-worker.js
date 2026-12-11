@@ -2,7 +2,7 @@
 // Estrategia: primero la copia guardada (rápido y offline), si no está, la red.
 // No uso skipWaiting(): una versión nueva se activa solo la próxima vez que se abre la app,
 // así nada cambia mientras alguien la está usando.
-const VERSION = 'ancla-v8';
+const VERSION = 'ancla-v9';
 const FILES = [
   './',
   "./assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2",
@@ -41,6 +41,7 @@ const FILES = [
   "./js/ics.js",
   "./js/learn.js",
   "./js/photo.js",
+  "./js/scenes.js",
   "./js/screens/after.js",
   "./js/screens/agenda.js",
   "./js/screens/battery.js",
@@ -53,6 +54,7 @@ const FILES = [
   "./js/screens/game.js",
   "./js/screens/games.js",
   "./js/screens/garden.js",
+  "./js/screens/gender.js",
   "./js/screens/help.js",
   "./js/screens/home.js",
   "./js/screens/hub.js",

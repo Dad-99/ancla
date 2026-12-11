@@ -26,6 +26,7 @@
       r.dataset.pal = s.palette || 'mar';
       r.dataset.mode = s.theme === 'dark' || ((!s.theme || s.theme === 'auto') && mq('(prefers-color-scheme: dark)')) ? 'dark' : 'light';
       r.dataset.soft = s.softScreen || 'off';
+      r.dataset.bg = s.bg || 'ambiente';
       r.dataset.motion = (s.motion === undefined || s.motion === null) ? (mq('(prefers-reduced-motion: reduce)') ? 'off' : 'on') : (s.motion ? 'on' : 'off');
     })();
   </script>
@@ -49,7 +50,7 @@
   <link rel="modulepreload" href="js/when.js">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <!-- Portada: HTML fijo, aparece al instante (antes de que cargue el resto de la app). -->
   <div id="cover" class="cover" hidden>
     <div class="cover-in">

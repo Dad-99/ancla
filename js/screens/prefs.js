@@ -36,6 +36,8 @@ export default function prefs(main, { go }) {
         ${canVibrate() ? '' : `<p class="small">${t('settings.vibrationNo')}</p>`}
         ${yn('motion', motionOK(), t('settings.motion'))}
         ${seg('palette', [['mar', t('settings.palMar')], ['bosque', t('settings.palBosque')], ['atardecer', t('settings.palAtardecer')]], s.palette, t('settings.palette'))}
+        ${seg('bg', ['ambiente', 'liso', 'aurora', 'olas', 'estrellas', 'burbujas'].map((k) => [k, t('bg.' + k)]), s.bg || 'ambiente', t('bg.title'))}
+        <p class="small" style="margin:-.6rem 0 1.1rem">${t('bg.why')}</p>
         ${seg('softScreen', [['off', t('settings.softOff')], ['soft', t('settings.softSoft')], ['strong', t('settings.softStrong')]], s.softScreen || 'off', t('settings.soft'))}
         <a class="btn soft" href="#sensorial" style="margin:-.4rem 0 1.1rem">${icon('user')}<span>${t('settings.sensoryGo')}</span></a>
         ${seg('theme', [['auto', t('settings.themeAuto')], ['light', t('settings.themeLight')], ['dark', t('settings.themeDark')]], s.theme, t('settings.theme'))}
@@ -46,6 +48,7 @@ export default function prefs(main, { go }) {
 
       <section class="panel">
         <h2>${t('settings.voiceSec')}</h2>
+        ${seg('gender', [['f', t('gender.f')], ['m', t('gender.m')], ['n', t('gender.n')]], s.gender || 'n', t('gender.setting'))}
         ${seg('voiceKind', [['female', t('settings.vFemale')], ['male', t('settings.vMale')], ['device', t('settings.vDevice')], ['own', t('settings.vOwn')]], s.voiceKind || 'female', t('settings.voiceKind'))}
         ${(() => {
           const vs = spanishVoices();
@@ -136,6 +139,8 @@ export default function prefs(main, { go }) {
     if (b.dataset.k) {
       const k = b.dataset.k, v = JSON.parse(b.dataset.v);
       if (k === 'breath') { setSetting('breathIn', BREATH[v][0]); setSetting('breathOut', BREATH[v][1]); }
+      else if (k === 'gender') { (await import('./gender.js')).setGender(v); }
+      else if (k === 'voiceKind') { setSetting('voiceKindSet', true); setSetting('voiceKind', v); }
       else setSetting(k, v);
       if (k === 'sound' && v) tone(220, 0.8, 0.6); // muestra suave de cómo suena
       if (k === 'volume') tone(220, 0.8, 0.6);

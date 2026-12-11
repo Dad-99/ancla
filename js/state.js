@@ -19,11 +19,18 @@ export function addTexts(more) {
 }
 
 // t('home.crisis') o t('help.call', { name: 'Ana' })
+// Frases con género: {{masculino|femenino|neutro}}. Se elige según cómo la persona quiere que le hablen.
+const G = { m: 0, f: 1, n: 2 };
+export function gx(v) {
+  if (typeof v === 'string') return v.includes('{{') ? v.replace(/\{\{([^}]*)\}\}/g, (_, a) => { const p = a.split('|'); return p[G[S.gender] ?? 2] ?? p[0]; }) : v;
+  if (Array.isArray(v)) return v.map(gx);
+  return v;
+}
 export function t(key, vars) {
   let v = key.split('.').reduce((o, k) => (o ? o[k] : undefined), TXT);
   if (v === undefined) return key;
   if (vars && typeof v === 'string') v = v.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
-  return v;
+  return gx(v);
 }
 
 const mq = (q) => { try { return matchMedia(q).matches; } catch { return false; } };
@@ -44,6 +51,7 @@ export function applySettings() {
   r.dataset.mode = dark ? 'dark' : 'light';
   r.dataset.motion = motionOK() ? 'on' : 'off';
   r.dataset.soft = S.softScreen || 'off'; // pantalla suave
+  r.dataset.bg = S.bg || 'ambiente';       // fondo elegido
   r.style.setProperty('--fs', S.font);
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = BAR[pal][dark || r.dataset.dim === '1' ? 1 : 0];

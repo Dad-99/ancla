@@ -69,6 +69,12 @@ Nada de puntajes, tiempos límite, errores, destellos, sonidos inesperados o ani
 - `screens/sensory.js` Perfil sensorial: 4 preguntas → ajusta sonido, luz (tema oscuro + `softScreen`), movimiento y vibración, y muestra qué cambió.
 - Pantalla suave: `html[data-soft]` agrega una capa cálida y más oscura sobre todo (también se aplica en el script del `<head>`, sin destellos).
 
+## Fase 5 (género, voz, fondos, solo mirar)
+- Género (`settings.gender`: f | m | n): se pregunta al inicio (bienvenida) y una vez a quien ya usaba la app. Textos con variantes `{{masculino|femenino|neutro}}` (las resuelve `t()` con `gx()`). La voz sigue el género salvo que se haya elegido a mano (`voiceKindSet`). La tarjeta guardada de cansancio se actualiza sola si no fue editada.
+- Voz: arreglado el error de Chrome (hablar justo después de cancelar no sonaba); se guarda la frase actual; si en 1,5 s no empieza, se reintenta con la voz por defecto; se prefieren voces sin internet. Botones: "Hablar en voz alta" / "Dejar de hablar" / "Repetir en voz alta".
+- Fondos (`settings.bg`): ambiente, liso, aurora, olas, estrellas, burbujas — solo CSS, muy lentos, quietos con "Movimiento: No". El degradado base va en `<html>` para que los fondos se vean.
+- `js/scenes.js` + `screens/look.js` "Solo mirar": acuario, gatito durmiendo, luciérnagas, pétalos, nubes, aurora, lámpara de lava y mis fotos (acercamiento lento). Se recuerda la última escena (`lookScene`).
+
 ## Decisiones tomadas
 - Ajustes con botones "Sí / No" escritos en vez de interruptores: más literal y mejor para lectores de pantalla.
 - Si la persona elige un anclaje preferido, "Estoy en crisis" va directo ahí (sin dejar historial, para que "Volver" no vuelva a entrar al modo crisis).

@@ -23,39 +23,68 @@ export function spanishVoices() {
 }
 export const kindOf = (v) => (FEMALE.test(v.name) ? 'female' : MALE.test(v.name) ? 'male' : '');
 
-function choose() {
+function choose(useVoice = true) {
   const s = settings(), vs = spanishVoices();
+  if (!useVoice) return { v: null, pitch: 1 };
+  // Prefiero voces que funcionan sin internet (localService): las otras a veces no suenan.
+  const local = (list) => list.find((v) => v.localService) || list[0];
   if (s.voiceKind === 'device' && s.voiceName) { const v = vs.find((x) => x.name === s.voiceName); if (v) return { v, pitch: 1 }; }
   const want = s.voiceKind === 'male' ? 'male' : 'female';
-  const exact = vs.find((v) => kindOf(v) === want);
-  if (exact) return { v: exact, pitch: 1 };
-  return { v: vs[0] || null, pitch: want === 'male' ? 0.75 : 1.15 }; // sin voz exacta: ajusto el tono
+  const exact = vs.filter((v) => kindOf(v) === want);
+  if (exact.length) return { v: local(exact), pitch: 1 };
+  return { v: local(vs) || null, pitch: want === 'male' ? 0.75 : 1.15 }; // sin voz exacta: ajusto el tono
 }
 
 let audioEl = null;
 function stopAudio() { if (audioEl) { try { audioEl.pause(); URL.revokeObjectURL(audioEl.src); } catch {} audioEl = null; } }
 
+// Guardo la frase actual: Chrome a veces "olvida" una frase que nadie guarda y no la dice (error conocido).
+let current = null;
+function utter(text, useVoice) {
+  const u = new SpeechSynthesisUtterance(text);
+  const { v, pitch } = choose(useVoice);
+  if (v) { try { u.voice = v; } catch {} u.voiceLabel = v.name; } // voiceLabel: para revisar qué voz se eligió
+  u.lang = v ? v.lang : 'es-CL';
+  u.rate = settings().voiceRate || 0.9; // un poco más lento: más claro y más calmado
+  u.pitch = pitch;
+  u.volume = 1;
+  return u;
+}
+
 // Habla un texto. Si la persona eligió "Mi propia voz" y hay grabación, se reproduce la grabación.
 export function speak(text, audio) {
-  hush();
+  stopAudio();
   if (settings().voiceKind === 'own' && audio instanceof Blob) {
     try { audioEl = new Audio(URL.createObjectURL(audio)); audioEl.play().catch(() => {}); } catch {}
     return;
   }
   if (!canSpeak() || !text) return;
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    const { v, pitch } = choose();
-    if (v) { try { u.voice = v; } catch {} u.voiceLabel = v.name; } // voiceLabel: para revisar qué voz se eligió
-    u.lang = v ? v.lang : 'es-CL';
-    u.rate = settings().voiceRate || 0.9; // un poco más lento: más claro y más calmado
-    u.pitch = pitch;
-    u.volume = 1;
-    speechSynthesis.speak(u);
-  } catch {}
+  const synth = speechSynthesis;
+  const go = () => {
+    try {
+      try { synth.resume(); } catch {} // algunos teléfonos dejan la voz "en pausa"
+      const u = utter(text, true);
+      let started = false;
+      u.onstart = () => { started = true; };
+      current = u;
+      synth.speak(u);
+      // Si en 1,5 s no empezó a hablar (por ejemplo, una voz que necesita internet), pruebo con la voz por defecto.
+      setTimeout(() => {
+        if (started || synth.speaking || current !== u) return;
+        try { synth.cancel(); } catch {}
+        const u2 = utter(text, false);
+        current = u2;
+        synth.speak(u2);
+      }, 1500);
+    } catch {}
+  };
+  // Error de Chrome: hablar justo después de cancelar a veces no suena. Solo cancelo si algo estaba sonando,
+  // y en ese caso espero un momento. Si nada sonaba, hablo de inmediato (el iPhone lo exige así, dentro del toque).
+  if (synth.speaking || synth.pending) { try { synth.cancel(); } catch {} setTimeout(go, 120); }
+  else go();
 }
 
-export function hush() { stopAudio(); try { canSpeak() && speechSynthesis.cancel(); } catch {} }
+export function hush() { stopAudio(); current = null; try { canSpeak() && (speechSynthesis.speaking || speechSynthesis.pending) && speechSynthesis.cancel(); } catch {} }
 // Algunos teléfonos cargan las voces tarde.
 try { canSpeak() && speechSynthesis.getVoices(); } catch {}
 

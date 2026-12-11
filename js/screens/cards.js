@@ -35,6 +35,9 @@ export default async function cards(main) {
         setSetting('cardsNeeds', true);
       }
       list = (await getAll('cards')).sort((a, b) => a.order - b.order);
+      // Tarjetas de Ancla cuyo texto cambia con el género: si la persona no las editó, las pongo de acuerdo.
+      const raw = { n4: ['Estoy cansado o cansada.', 'Estoy cansado.', 'Estoy cansada.', 'Me siento sin energía.'] };
+      for (const c of list) if (raw[c.id] && raw[c.id].includes(c.text) && c.text !== needs()[4].text) { c.text = needs()[4].text; await put('cards', c); }
     } catch { list = []; }
     if (!list.length && !editing) list = [...defaults(), ...needs()]; // nunca dejar la pantalla vacía en una crisis
   }

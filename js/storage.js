@@ -31,10 +31,12 @@ export const DEFAULT_SETTINGS = {
   noRepeat: false,       // ignorar toques repetidos muy seguidos
   bubbleSound: 'none',   // Mi burbuja: none | marron | lluvia | olas | ... | mio:<id>
   bubbleVibe: false,     // Mi burbuja: vibración lenta que acompaña la respiración      // sonido de los juegos: se elige al empezar cada juego (apagado por defecto)
+  gender: null,          // f | m | n  (cómo quiere que Ancla le hable)
   voice: 'off',
   voiceKind: 'female',   // female | male | device (una voz exacta del teléfono) | own (mi propia voz grabada)
   voiceName: '',
   voiceRate: 0.9,        // 0.75 lenta · 0.9 normal
+  bg: 'ambiente',        // fondo: ambiente | liso | aurora | olas | estrellas | burbujas
   softScreen: 'off',     // off | soft | strong  (pantalla suave: menos brillo y tono cálido)
   sensory: null,         // respuestas del perfil sensorial          // off | on  (voz en las tarjetas; se activa bajo el texto de cada tarjeta)
   welcomeDone: false,

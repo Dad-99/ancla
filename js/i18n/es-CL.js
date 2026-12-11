@@ -89,8 +89,22 @@ export default {
     "hideText": "Ocultar texto"
   },
   "look": {
-    "title": "Mirar",
-    "hint": "No tienes que tocar nada."
+    "title": "Solo mirar",
+    "hint": "No tienes que hacer nada. Solo mirar.",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "auto": "Cambiar sola cada minuto",
+    "scenes": {
+      "acuario": "Acuario",
+      "gatito": "Gatito durmiendo",
+      "luciernagas": "Luciérnagas",
+      "petalos": "Pétalos",
+      "nubes": "Nubes",
+      "aurora": "Aurora",
+      "lava": "Lámpara de lava",
+      "fotos": "Mis fotos"
+    },
+    "noPhotos": "Agrega fotos en \"Mis cosas\" (por ejemplo, de tu mascota) para verlas aquí."
   },
   "cards": {
     "title": "Tarjetas",
@@ -108,7 +122,7 @@ export default {
       "Tengo sed.",
       "Tengo hambre.",
       "Me duele algo.",
-      "Estoy cansado o cansada.",
+      "{{Estoy cansado.|Estoy cansada.|Me siento sin energía.}}",
       "Quiero ir a casa.",
       "Necesito una pausa.",
       "Sí",
@@ -131,9 +145,9 @@ export default {
     "textLabel": "Texto de la tarjeta",
     "tapClose": "Toca para cerrar",
     "speak": "Decir en voz alta",
-    "voiceOff": "Activar voz",
-    "voiceOn": "Apagar voz",
-    "again": "Leer otra vez",
+    "voiceOff": "Hablar en voz alta",
+    "voiceOn": "Dejar de hablar",
+    "again": "Repetir en voz alta",
     "passport": "Mostrar mi pasaporte"
   },
   "help": {

@@ -65,6 +65,13 @@ Nota: la ubicación y el micrófono solo funcionan con HTTPS (por ejemplo GitHub
 - **Mi perfil sensorial**: 4 preguntas que ajustan sonido, luz, movimiento y vibración.
 - **Pantalla suave**: menos brillo y tono cálido para sensibilidad a la luz.
 
+## Novedades (Fase 5)
+
+- Al inicio se elige **cómo quiere que Ancla le hable** (mujer, hombre o palabras neutras): frases y voz quedan de acuerdo.
+- **Voz arreglada** y botones más claros: "Hablar en voz alta" y "Repetir en voz alta".
+- **Fondos** para elegir (también animados muy suaves): aurora, olas, estrellas, burbujas, liso.
+- **Solo mirar**: 8 escenas relajantes (acuario, gatito, luciérnagas, pétalos, nubes, aurora, lava y tus propias fotos).
+
 ## Probarla en el computador
 
 La app necesita un pequeño servidor. Si abres `index.html` con doble clic, no funciona.

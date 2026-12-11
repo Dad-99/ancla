@@ -180,7 +180,7 @@ export default {
     "history": "Últimos 28 días",
     "noData": "Sin registro",
     "clear": "Borrar mi historial",
-    "clearSure": "Esto borra tu historial. ¿Seguro?",
+    "clearSure": "Esto borra tu historial. {{¿Seguro?|¿Segura?|¿Quieres continuar?}}",
     "clearYes": "Sí, borrar historial",
     "cleared": "Borré tu historial."
   },
@@ -351,7 +351,7 @@ export default {
       "Descansa en un lugar tranquilo",
       "Toma agua",
       "Come algo si puedes",
-      "Ponte cómodo o cómoda"
+      "{{Ponte cómodo|Ponte cómoda|Busca una posición cómoda}}"
     ],
     "reflect": "Si quieres, anota qué pasó. Es opcional.",
     "before": "¿Qué pasó antes?",
@@ -546,7 +546,11 @@ export default {
     "intro": "Para la persona o para quien la acompaña. Prepara Ancla en un momento tranquilo, así está lista cuando se necesite.",
     "done": "{a} de {b} listos",
     "steps": {
-      "sensory": ["Perfil sensorial", "4 preguntas para ajustar sonido, luz y movimiento.", "sensorial"],
+      "sensory": [
+        "Perfil sensorial",
+        "4 preguntas para ajustar sonido, luz y movimiento.",
+        "sensorial"
+      ],
       "contact": [
         "Persona de confianza",
         "Nombre y teléfono para pedir ayuda.",
@@ -738,7 +742,7 @@ export default {
     "imported": "Listo. Recuperé tus datos.",
     "importBad": "Ese archivo no es una copia de Ancla.",
     "wipe": "Borrar todos mis datos",
-    "wipeSure": "Esto borra todo lo que guardaste. ¿Seguro?",
+    "wipeSure": "Esto borra todo lo que guardaste. {{¿Seguro?|¿Segura?|¿Quieres continuar?}}",
     "wipeYes": "Sí, borrar todo",
     "wiped": "Borré todos tus datos.",
     "welcome": "Ver la bienvenida otra vez",
@@ -765,7 +769,11 @@ export default {
       "motion": "Las cosas que se mueven en la pantalla",
       "vibe": "Las vibraciones del teléfono"
     },
-    "a": ["Me molestan mucho", "Me molestan un poco", "No me molestan"],
+    "a": [
+      "Me molestan mucho",
+      "Me molestan un poco",
+      "No me molestan"
+    ],
     "apply": "Ajustar Ancla",
     "done": "Listo. Esto cambié:",
     "c": {
@@ -780,5 +788,27 @@ export default {
       "vibeOk": "Vibración disponible (sigue apagada hasta que la actives)."
     },
     "missing": "Responde las 4 preguntas para continuar."
+  },
+  "gender": {
+    "title": "¿Cómo quieres que Ancla te hable?",
+    "intro": "Así las frases y la voz quedan de acuerdo contigo. Puedes cambiarlo después en Ajustes.",
+    "f": "Como mujer",
+    "m": "Como hombre",
+    "n": "Con palabras neutras",
+    "fEx": "Ejemplo: \"Estoy cansada.\" · voz femenina",
+    "mEx": "Ejemplo: \"Estoy cansado.\" · voz masculina",
+    "nEx": "Ejemplo: \"Me siento sin energía.\"",
+    "setting": "Cómo te habla Ancla",
+    "saved": "Listo. Ancla te hablará así."
+  },
+  "bg": {
+    "title": "Fondo",
+    "ambiente": "Manchas suaves",
+    "liso": "Liso (sin nada)",
+    "aurora": "Aurora",
+    "olas": "Olas",
+    "estrellas": "Estrellas",
+    "burbujas": "Burbujas",
+    "why": "Los fondos animados se mueven muy lento. Con \"Movimiento: No\" quedan quietos."
   }
 };
